@@ -31,8 +31,6 @@ save("halfNtimes.pdf", f)
 
 
 
-
-using CairoMakie
 # 物理调度结果, under S = 15, Threads=(15,1)
 wp1 = [6.96234, 5.45377, 4.62335, 4.50068, 6.50659, 5.48422, 6.87936, 5.28837, 6.13483, 7.11946, 6.22411, 6.23323, 5.03193]
 etot1 = [27.5632, 27.9226, 27.4145, 24.8379, 29.1255, 32.2184, 31.4182, 26.7776, 29.3665, 28.935, 27.622, 28.2895, 30.2486, 25.0718]
@@ -45,9 +43,12 @@ function plot1scene(axw, axe, etot, wp, c, ma)
     lines!(axw, 0:12, wp; color = c, linewidth=0.1)
     scatter!(axw, 0:12, wp; color = c, marker = ma)
 end
+yl1 = rich("风电功率/百"; font="SimSun");
+yl2 = rich("储电量/百"; font="SimSun");
+xla = rich("时段"; font="SimSun");
 f = Figure(size=(550,280), figure_padding = 0.9);
-axw = Axis(f[1, 1], ylabel="风电功率(百MW)", xticksvisible=false, xticklabelsvisible=false, xgridvisible = false,ygridvisible = false)
-axe = Axis(f[2, 1], ylabel="储电量(百MWh)", xlabel="时段", xticks=-1:1:12, xgridvisible = false,ygridvisible = false)
+axw = Axis(f[1, 1], ylabel=rich(yl1,"MW"), xticksvisible=false, xticklabelsvisible=false, xgridvisible = false,ygridvisible = false)
+axe = Axis(f[2, 1], ylabel=rich(yl2,"MWh"), xlabel=xla, xticks=-1:1:12, xgridvisible = false,ygridvisible = false)
 plot1scene(axw, axe, etot1, wp1, :navy, :circle)
 plot1scene(axw, axe, etot4, wp4, :blue, :star5)
-save("physics.pdf", f)
+save("physics.svg", f)
